@@ -1,100 +1,159 @@
-# LLM Agent in a Virtual World
+<div align="center">
 
-An **embodied LLM agent** (powered by Claude) that perceives a 2-D grid world, reasons about it, and takes goal-directed actions — all in a clean, fully-observable harness.
+![LLM Agent in a Virtual World](assets/demo.svg)
 
-```
-═══ STEP 9 / 80  (71 steps remaining) ═══
-GOAL: Find the golden key, unlock the door, reach G.
+<br/>
 
-LOCAL MAP:
-  #######
-  #.....k    ← key picked up earlier
-  #......
-  ####d##    ← door (now OPEN after agent used the key)
-  #......
-  #......
-  #.....G    ← goal
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![Claude](https://img.shields.io/badge/Claude-claude--sonnet--4--6-D97706?style=for-the-badge&logo=anthropic&logoColor=white)](https://anthropic.com)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-7c3aed?style=for-the-badge)](https://github.com/Akashsinghpanwar/humonoid-robot-challange-intern-london/pulls)
 
-▶ ACTION  move  (Door is open. Moving south through it.)
-  ✓ Moved south to (4,3).
-```
+### An intelligent agent that **sees** a 2D world, **reasons** about it using Claude, and **acts** to reach goals — all through a clean, extensible harness.
+
+[**Quickstart**](#-quickstart) · [**How It Works**](#-how-it-works) · [**Scenarios**](#-scenarios) · [**Architecture**](#-architecture) · [**Design Choices**](#-design-choices)
+
+</div>
 
 ---
 
-## Quickstart
+## What is this?
+
+This project places a **Claude LLM** inside a 2D grid world where it must navigate, pick up items, unlock doors, and reach goals — demonstrating **embodied AI**: an agent that perceives its environment through structured observations and takes goal-directed actions.
+
+```
+STEP 10 / 80   GOAL: Find the key, unlock the door, reach G
+
+  ##########        AGENT CONSOLE
+  #.....@..#    ──────────────────────
+  #........#    ▶  ACTION: use_item
+  ####d#####        item: key
+  #........#        direction: south
+  #........#    ──────────────────────
+  #.......G#    ✓ Door unlocked!
+  ##########        Golden Key used.
+```
+
+The agent isn't hand-coded — Claude reads the observation, **thinks**, and picks the optimal action using Claude's Tool Use API.
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| 🗺️ **2D Grid World** | Walls, floors, locked doors, keys, goals, pits |
+| 🤖 **Claude-Powered** | `claude-sonnet-4-6` with forced tool-use for structured actions |
+| 🧠 **Persistent Memory** | Conversation history + discovery log across the full episode |
+| 🎯 **3 Scenarios** | Key & Door, Multi-Room Dungeon, Maze Explorer |
+| 🆓 **Free Examine Action** | Agent can inspect surroundings at zero step cost |
+| 🎨 **Rich Terminal UI** | Live animated display with colors and status panels |
+| 📊 **JSON Run Logs** | Every step saved for analysis and replay |
+
+---
+
+## ⚡ Quickstart
+
+### 1. Clone & Install
 
 ```bash
-# 1. Clone & install
-git clone https://github.com/<you>/llm-agent-world
-cd llm-agent-world
+git clone https://github.com/Akashsinghpanwar/humonoid-robot-challange-intern-london.git
+cd humonoid-robot-challange-intern-london
+
 pip install -r requirements.txt
+```
 
-# 2. Set your Anthropic API key
-export ANTHROPIC_API_KEY=sk-ant-...   # macOS / Linux
-set ANTHROPIC_API_KEY=sk-ant-...      # Windows
+### 2. Set Your API Key
 
-# 3. Run the default scenario
+```bash
+# macOS / Linux
+export ANTHROPIC_API_KEY=sk-ant-your-key-here
+
+# Windows (Command Prompt)
+set ANTHROPIC_API_KEY=sk-ant-your-key-here
+
+# Windows (PowerShell)
+$env:ANTHROPIC_API_KEY="sk-ant-your-key-here"
+```
+
+> Get your key at [console.anthropic.com](https://console.anthropic.com)
+
+### 3. Run!
+
+```bash
+# Default scenario — Key & Door (simplest, best for first run)
 python main.py
 
-# 4. Try other scenarios
+# Three-room dungeon with chained key-door puzzles
 python main.py --scenario multi_room
+
+# Pure maze navigation
 python main.py --scenario maze
 
-# 5. Save a run log
-python main.py --scenario key_door --save-log
+# List all scenarios
+python main.py --list
 ```
 
-### All options
+### All Options
 
 ```
-python main.py --help
+python main.py [OPTIONS]
 
-  --scenario  -s   Scenario to run: key_door | multi_room | maze  (default: key_door)
-  --list      -l   List available scenarios
-  --delay     -d   Pause between steps in seconds  (default: 0.5; use 0 for fast)
-  --max-steps      Override the scenario's step budget
-  --save-log       Write a JSON run log to logs/<scenario>_<timestamp>.json
-  --quiet     -q   Suppress Rich terminal output
+  -s, --scenario   key_door | multi_room | maze     (default: key_door)
+  -l, --list       List available scenarios and exit
+  -d, --delay      Seconds between steps (default: 0.5, use 0 for fast)
+      --max-steps  Override the scenario's step budget
+      --save-log   Save a JSON run log to logs/<scenario>_<timestamp>.json
+  -q, --quiet      Suppress Rich display (useful for piping/logging)
 ```
 
 ---
 
-## Scenarios
+## 🎮 Scenarios
 
-| Scenario | Size | Challenge | Steps |
-|---|---|---|---|
-| `key_door` | 10×8 | Find a key, unlock a door, reach the goal | 80 |
-| `multi_room` | 21×7 | Chain two key–door interactions across three rooms | 150 |
-| `maze` | 15×13 | Navigate a maze to the exit with no items | 200 |
-
-### key_door
+### 1. Key & Door *(recommended first run)*
 
 ```
-##########
-#@....k..#    ← agent starts here; key is 5 steps east
-#........#
-####D#####    ← locked door — only the key opens it
-#........#
-#........#
-#.......G#    ← goal
+##########      Goal: Find the golden key (k),
+#@....k..#            unlock the locked door (D),
+#........#            and reach the goal (G).
+####D#####
+#........#      Steps: 80 max
+#........#      Optimal: ~19 steps
+#.......G#
 ##########
 ```
 
-**Required actions:** move east × 5 → pick_up → navigate to door → use_item key south → move south × 4 + east × 4 → GOAL.
+**What the agent must do:**
+1. Navigate east 5 steps to pick up the golden key
+2. Navigate west + south to stand adjacent to door `D`
+3. Call `use_item(key, south)` to unlock the door
+4. Navigate through the now-open door to `G`
 
-### multi_room
+---
+
+### 2. Multi-Room Dungeon *(chained puzzles)*
 
 ```
 #####################
-#@.k....#.....#.....#    room1 | room2 | room3
+#@.k....#.....#.....#    Room 1  |  Room 2  |  Room 3
 #.......#.....#.....#
-#.......#..k..#.....#    ← key2 is only reachable after door1 is unlocked
+#.......#..k..#.....#    ← Key 2 only reachable after Door 1 is open
 #.......#.....#.....#
-#.......D.....D....G#    ← door1 needs key1; door2 needs key2
+#.......D.....D....G#    ← Door 1 needs Key 1; Door 2 needs Key 2
 #####################
 ```
 
-### maze
+**What the agent must do:**
+1. Pick up Brass Key in Room 1
+2. Unlock Door 1 (col 8) to enter Room 2
+3. Pick up Iron Key in Room 2
+4. Unlock Door 2 (col 14) to enter Room 3
+5. Reach goal `G`
+
+---
+
+### 3. Maze Explorer *(pure navigation)*
 
 ```
 ###############
@@ -102,119 +161,221 @@ python main.py --help
 #.###.#####.#.#
 #.....#.....#.#
 #.#####.#####.#
-#.............#
-  ...          
+#.............#        No keys, no doors.
+#.###.#####.#.#        Just find the exit.
+#.#...#.....#.#
+#.#.#####.###.#        Steps: 200 max
+#.#...........#
+#.#####.#####.#
 #.........#..G#
 ###############
 ```
 
 ---
 
-## Architecture
+## 🏗️ Architecture
 
 ```
-main.py              ← CLI entry point
-harness.py           ← agent run loop (wires world ↔ agent)
-engine/
-  world.py           ← WorldState, Tile, Item, Door
-  actions.py         ← move / pick_up / use_item / examine / wait
-  renderer.py        ← Rich terminal display
-agent/
-  observation.py     ← builds structured obs dict + text prompt
-  llm.py             ← Claude integration (tool_use API)
-scenarios/
-  key_door.py        ← scenario 1
-  multi_room.py      ← scenario 2
-  maze.py            ← scenario 3
-logs/                ← JSON run logs saved here
+┌─────────────────────────────────────────────────────────┐
+│                    main.py  (CLI)                        │
+└─────────────────────────┬───────────────────────────────┘
+                          │
+┌─────────────────────────▼───────────────────────────────┐
+│                   harness.py  (Run Loop)                  │
+│                                                          │
+│  while not done:                                         │
+│    obs  = build_observation(world)   ← perception        │
+│    text = observation_to_text(obs)                       │
+│    action, id = claude(text, tools)  ← reasoning         │
+│    result     = dispatch(action)     ← action            │
+│    feed result into next message     ← memory            │
+└──────┬──────────────────────┬────────────────────────────┘
+       │                      │
+┌──────▼──────┐    ┌──────────▼─────────┐
+│  engine/    │    │  agent/            │
+│             │    │                    │
+│  world.py   │    │  observation.py    │
+│  WorldState │    │  → layered obs     │
+│  Tile/Item  │    │  → text prompt     │
+│  Door/Grid  │    │                    │
+│             │    │  llm.py            │
+│  actions.py │    │  → Claude API      │
+│  move       │    │  → tool_choice=any │
+│  pick_up    │    │  → conv. history   │
+│  use_item   │    │                    │
+│  examine    │    └────────────────────┘
+│  wait       │
+│             │
+│  renderer.py│
+│  Rich UI    │
+└─────────────┘
 ```
 
-### The harness loop
+### File Structure
 
 ```
-┌─────────────────────────────────────────────┐
-│  while not done:                            │
-│    obs  = build_observation(world_state)    │  ← perception
-│    text = observation_to_text(obs)          │
-│                                             │
-│    action, input, id = claude(text, tools)  │  ← reasoning
-│                                             │
-│    result = dispatch(action, input)         │  ← action
-│                                             │
-│    feed result back into next message       │  ← memory
-└─────────────────────────────────────────────┘
+.
+├── main.py              ← CLI entry point
+├── harness.py           ← Agent run loop (world ↔ LLM interface)
+├── requirements.txt
+├── engine/
+│   ├── world.py         ← WorldState, Tile, Item, Door, Grid
+│   ├── actions.py       ← move / pick_up / use_item / examine / wait
+│   └── renderer.py      ← Rich terminal display
+├── agent/
+│   ├── observation.py   ← Builds structured obs dict + text prompt
+│   └── llm.py           ← Claude API (tool_use, history management)
+├── scenarios/
+│   ├── key_door.py      ← Scenario 1: Find key, unlock door
+│   ├── multi_room.py    ← Scenario 2: Three rooms, two keys
+│   └── maze.py          ← Scenario 3: Navigate the maze
+└── logs/
+    └── example_key_door_run.json   ← Sample run output
 ```
 
 ---
 
-## Design choices
+## 🧠 How It Works
 
-### Observation representation
+### The Observation
 
-The agent receives a **layered observation** each step:
+Every step, the agent receives a structured observation:
 
-1. **ASCII map** — a windowed (11×11) view centred on the agent. Symbols: `@` self, `#` wall, `D`/`d` locked/open door, `k`/`K` keys, `G` goal.
-2. **Immediate-neighbour descriptions** — plain English for all 4 cardinal directions. This lets the agent pre-validate moves without burning a step.
-3. **Visible entities list** — sorted by Manhattan distance with direction and coords. Guides the agent's attention toward relevant objects.
-4. **Inventory & persistent discoveries** — the agent's running notes on what it has found. Prevents it from re-exploring already-collected items.
-5. **Rolling event log** — the last 6 world events as short sentences.
+```
+═══ STEP 6 / 80  (74 steps remaining) ═══
+GOAL: Find the golden key, unlock the door, reach G.
+YOUR POSITION: (6, 1)
 
-**Why not just give the full map?** A small windowed view forces the agent to reason spatially from partial information — closer to how real agents work. The entity list compensates for things just outside the window.
+LOCAL MAP (you are '@', north is up):
+```
+#######
+#.....@    ← you just arrived at the key
+#......
+####D##
+```
 
-### Action space
+IMMEDIATE NEIGHBOURS:
+  NORTH: wall (blocked)
+  SOUTH: open floor
+  EAST: open floor
+  WEST: open floor — Golden Key is here
 
-| Action | Cost | Purpose |
+AT YOUR FEET: Golden Key — A heavy golden key.
+  ↳ Use pick_up to collect it!
+
+INVENTORY: (empty)
+```
+
+### The Action
+
+Claude receives this as a user message and **must** call one of:
+
+| Tool | Cost | What it does |
 |---|---|---|
-| `move(direction)` | 1 step | Move in a cardinal direction |
-| `pick_up()` | 1 step | Collect item at feet |
-| `use_item(type, direction)` | 1 step | Use inventory item (keys on doors) |
-| `examine(direction)` | **0 steps** | Get detailed info about a neighbour tile |
-| `wait()` | 1 step | Pause and observe |
+| `move(direction)` | 1 step | Move north/south/east/west |
+| `pick_up()` | 1 step | Collect item at current position |
+| `use_item(type, direction)` | 1 step | Use inventory item (key → door) |
+| `examine(direction)` | **0 steps** ⭐ | Get detailed info about adjacent tile |
+| `wait()` | 1 step | Observe without acting |
 
-`examine` being **free** is the key design decision: it rewards the agent for thinking before acting rather than bumping into walls.
+### The Loop
 
-### LLM integration
+```python
+# harness.py (simplified)
+history = []
+pending_tool_id, pending_result = None, None
 
-- **Model:** `claude-sonnet-4-6`
-- **Tool use with `tool_choice="any"`:** Claude is forced to call exactly one action tool per step, producing structured output that's trivial to dispatch.
-- **Conversation history:** Each turn appends `[tool_result_from_last_step + new_observation]` as the user message. This gives the agent memory of what it tried without needing an explicit memory module.
-- **History cap:** The last 20 (user, assistant) pairs are kept to stay well within the context window.
+while not state.is_done():
+    obs = build_observation(state, goal)
 
-### What worked
+    # [tool_result from last step] + [new observation]  →  Claude
+    action, action_input, tool_use_id = get_action(
+        obs, history, pending_tool_id, pending_result
+    )
 
-- `tool_choice="any"` completely eliminates the "Claude writes prose instead of acting" failure mode.
-- Free `examine` actions significantly reduce wasted moves — the agent routinely checks a direction before committing.
-- Combining the tool result and the new observation in a single user message keeps the conversation clean and helps the agent correlate action→outcome.
-- Persistent `discoveries` in the observation prevent the agent from walking back to already-collected items.
+    result = dispatch(action, action_input)   # execute in world
 
-### What didn't / trade-offs
-
-- The sliding-window map means the agent can't see locked doors it hasn't visited yet. For the maze scenario this occasionally causes backtracking. A global "explored map" overlay would help.
-- No explicit pathfinding — the agent reasons in natural language about coordinates, which works well for open rooms but is less reliable in complex mazes.
-- History trimming loses context in very long runs; a summarisation step would help for scenarios > 100 steps.
-
----
-
-## Example output
-
-See [`logs/example_key_door_run.json`](logs/example_key_door_run.json) for a complete 19-step successful run of the `key_door` scenario.
-
-Key sequence:
-```
-Step 1–5:  move east × 5          → reach key at (6,1)
-Step 6:    pick_up                 → Golden Key added to inventory
-Step 7–9:  move west × 2, south   → stand at (4,2), adjacent to door
-Step 9:    examine south (FREE)    → confirm door is locked
-Step 10:   use_item key south      → door unlocked
-Step 11:   move south              → walk through door
-Step 12–18: navigate SE            → reach goal at (8,6)  ✓
+    pending_tool_id = tool_use_id
+    pending_result  = json.dumps(result)      # feed back next turn
 ```
 
 ---
 
-## Requirements
+## 🎯 Design Choices
 
-- Python 3.11+
+### Why `examine` is free (0 steps)
+
+The most impactful design decision. By making `examine` cost zero steps, we reward the agent for **thinking before acting** rather than bumping into walls. In practice, Claude regularly calls `examine` to confirm what's adjacent before moving — leading to much cleaner trajectories.
+
+### Why tool_use with `tool_choice="any"`
+
+Forcing Claude to always call a tool eliminates the "Claude writes prose instead of acting" failure mode. The structured tool input also gives us `reasoning` fields that appear in the terminal and in run logs — making the agent's thought process fully observable.
+
+### Why multi-turn conversation history?
+
+Maintaining history lets Claude remember that it already tried moving west and failed, or that it already picked up the key. Without history, the agent would have no memory of its own actions and would behave inconsistently. We cap history at **20 (user, assistant) pairs** to prevent context window growth.
+
+### The layered observation format
+
+| Layer | Purpose |
+|---|---|
+| ASCII map (windowed) | Spatial awareness — where am I, what surrounds me? |
+| Immediate neighbours | Action pre-validation — can I actually move there? |
+| Visible entity list | Attention guide — sorted by distance, shows keys/doors/goal |
+| Inventory | What do I have to work with? |
+| Persistent discoveries | Long-term memory — what have I already found/done? |
+| Rolling event log | Short-term memory — what just happened? |
+
+### What worked well ✅
+
+- `tool_choice="any"` — zero prompt-drift, always get an action
+- Free `examine` — dramatically reduces wasted steps
+- Combined `[tool_result + new_obs]` message — clean causal loop
+- Persistent discoveries — agent doesn't re-explore collected items
+
+### What could be improved ⚠️
+
+- No global map — agent can't see doors it hasn't visited yet (causes occasional backtracking in maze)
+- Natural-language pathfinding — works for open rooms, less reliable in complex mazes; explicit BFS hints would help
+- History trimming loses context in very long runs; a summarisation step would help for > 100-step scenarios
+
+---
+
+## 📊 Example Run Log
+
+See [`logs/example_key_door_run.json`](logs/example_key_door_run.json) for a complete 19-step successful run.
+
+**Key sequence:**
+
+```
+Step 1–5:  move east × 5            → reach key at (6,1)
+Step 6:    pick_up                   → Golden Key added to inventory
+Step 7–9:  move west × 2, then south → stand at (4,2), adjacent to door
+Step 9:    examine south (FREE)      → confirm locked door is there
+Step 10:   use_item key south        → door unlocked!
+Step 11:   move south                → walk through open door
+Step 12–18: navigate south-east      → reach goal at (8,6) ✓
+
+Result: SUCCESS in 19 steps (budget was 80)
+```
+
+---
+
+## 📋 Requirements
+
+- **Python 3.11+**
+- **Anthropic API key** — [get one here](https://console.anthropic.com)
 - `anthropic >= 0.40.0`
 - `rich >= 13.0.0`
-- An [Anthropic API key](https://console.anthropic.com/)
+
+---
+
+<div align="center">
+
+**Built for the Humanoid / LLM Agent Intern Challenge**
+
+*Akash Singh Panwar · 2025*
+
+[![GitHub](https://img.shields.io/badge/View_on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Akashsinghpanwar/humonoid-robot-challange-intern-london)
+
+</div>

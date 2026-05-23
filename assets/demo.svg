@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#58a6ff"/>
+      <stop offset="50%"  stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#48bb78"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .agent-group { animation: agent-walk 12s ease-in-out infinite; }
+      @keyframes agent-walk {
+        0%   { transform: translate(0px,   0px);  }
+        13%  { transform: translate(180px, 0px);  }
+        20%  { transform: translate(180px, 0px);  }
+        30%  { transform: translate(108px, 36px); }
+        37%  { transform: translate(108px, 36px); }
+        47%  { transform: translate(108px, 108px);}
+        62%  { transform: translate(252px, 108px);}
+        75%  { transform: translate(252px, 180px);}
+        88%  { transform: translate(252px, 180px);}
+        100% { transform: translate(0px,   0px);  }
+      }
+      .agent-circle {
+        animation: agent-glow 1.5s ease-in-out infinite;
+      }
+      @keyframes agent-glow {
+        0%,100% { opacity: 1; r: 11px; }
+        50%     { opacity: 0.85; r: 12px; }
+      }
+      .key-item {
+        animation: key-life 12s ease-in-out infinite;
+      }
+      @keyframes key-life {
+        0%,19% { opacity: 1; }
+        21%    { opacity: 0; }
+        99%    { opacity: 0; }
+        100%   { opacity: 1; }
+      }
+      .door-locked {
+        animation: door-lock 12s ease-in-out infinite;
+      }
+      @keyframes door-lock {
+        0%,35%  { opacity: 1; }
+        38%     { opacity: 0; }
+        99%     { opacity: 0; }
+        100%    { opacity: 1; }
+      }
+      .door-open {
+        animation: door-opn 12s ease-in-out infinite;
+      }
+      @keyframes door-opn {
+        0%,35%  { opacity: 0; }
+        38%     { opacity: 1; }
+        99%     { opacity: 1; }
+        100%    { opacity: 0; }
+      }
+      .goal-ring {
+        animation: goal-pulse 2s ease-in-out infinite;
+      }
+      @keyframes goal-pulse {
+        0%,100% { r: 14px; opacity: 0.5; }
+        50%     { r: 20px; opacity: 0;   }
+      }
+      /* Action text cycling */
+      .act0 { animation: act 12s linear infinite; }
+      .act1 { animation: act1 12s linear infinite; }
+      .act2 { animation: act2 12s linear infinite; }
+      .act3 { animation: act3 12s linear infinite; }
+      .act4 { animation: act4 12s linear infinite; }
+      .act5 { animation: act5 12s linear infinite; }
+      @keyframes act  {0%{opacity:1}13%{opacity:1}15%{opacity:0}99%{opacity:0}100%{opacity:1}}
+      @keyframes act1 {0%{opacity:0}12%{opacity:0}14%{opacity:1}22%{opacity:1}24%{opacity:0}99%{opacity:0}100%{opacity:0}}
+      @keyframes act2 {0%{opacity:0}22%{opacity:0}24%{opacity:1}38%{opacity:1}40%{opacity:0}99%{opacity:0}100%{opacity:0}}
+      @keyframes act3 {0%{opacity:0}38%{opacity:0}40%{opacity:1}63%{opacity:1}65%{opacity:0}99%{opacity:0}100%{opacity:0}}
+      @keyframes act4 {0%{opacity:0}62%{opacity:0}64%{opacity:1}76%{opacity:1}78%{opacity:0}99%{opacity:0}100%{opacity:0}}
+      @keyframes act5 {0%{opacity:0}74%{opacity:0}76%{opacity:1}90%{opacity:1}92%{opacity:0}99%{opacity:0}100%{opacity:0}}
+      /* Step counter */
+      .step-text { animation: stepcount 12s linear infinite; }
+      /* Trail dots */
+      .trail { animation: trailfade 12s ease-in-out infinite; }
+      @keyframes trailfade {
+        0%,10%  { opacity: 0; }
+        20%     { opacity: 0.3; }
+        88%     { opacity: 0.3; }
+        92%     { opacity: 0; }
+        100%    { opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="url(#bg)"/>
+
+  <!-- Subtle grid overlay on background -->
+  <defs>
+    <pattern id="bgpat" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#21262d" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="500" fill="url(#bgpat)" opacity="0.4"/>
+
+  <!-- Title -->
+  <text x="450" y="48" text-anchor="middle" font-family="'Courier New',monospace"
+        font-size="26" font-weight="bold" fill="url(#titleGrad)" filter="url(#glow)">
+    LLM Agent in a Virtual World
+  </text>
+  <text x="450" y="74" text-anchor="middle" font-family="'Courier New',monospace"
+        font-size="13" fill="#8b949e">
+    Claude claude-sonnet-4-6  ·  2D Grid World  ·  Tool Use API  ·  Goal-Directed Reasoning
+  </text>
+
+  <!-- ══════════════════════════════════════
+       GRID  (cell=36, top-left at 270,100)
+       10 cols × 8 rows = 360×288
+       ══════════════════════════════════════ -->
+
+  <!-- Floor base -->
+  <rect x="270" y="100" width="360" height="288" fill="#161b22"/>
+
+  <!-- Floor cells (lighter) — row by row -->
+  <!-- Row 1 (y=136): cols 1-8 -->
+  <rect x="306" y="136" width="36" height="36" fill="#1c2333"/>
+  <rect x="342" y="136" width="36" height="36" fill="#1c2333"/>
+  <rect x="378" y="136" width="36" height="36" fill="#1c2333"/>
+  <rect x="414" y="136" width="36" height="36" fill="#1c2333"/>
+  <rect x="450" y="136" width="36" height="36" fill="#1c2333"/>
+  <!-- col 6 key cell -->
+  <rect x="486" y="136" width="36" height="36" fill="#1c2333"/>
+  <rect x="522" y="136" width="36" height="36" fill="#1c2333"/>
+  <rect x="558" y="136" width="36" height="36" fill="#1c2333"/>
+  <!-- Row 2 (y=172): cols 1-8 -->
+  <rect x="306" y="172" width="36" height="36" fill="#1c2333"/>
+  <rect x="342" y="172" width="36" height="36" fill="#1c2333"/>
+  <rect x="378" y="172" width="36" height="36" fill="#1c2333"/>
+  <rect x="414" y="172" width="36" height="36" fill="#1c2333"/>
+  <rect x="450" y="172" width="36" height="36" fill="#1c2333"/>
+  <rect x="486" y="172" width="36" height="36" fill="#1c2333"/>
+  <rect x="522" y="172" width="36" height="36" fill="#1c2333"/>
+  <rect x="558" y="172" width="36" height="36" fill="#1c2333"/>
+  <!-- Row 4 (y=244): cols 1-8 -->
+  <rect x="306" y="244" width="36" height="36" fill="#1c2333"/>
+  <rect x="342" y="244" width="36" height="36" fill="#1c2333"/>
+  <rect x="378" y="244" width="36" height="36" fill="#1c2333"/>
+  <rect x="414" y="244" width="36" height="36" fill="#1c2333"/>
+  <rect x="450" y="244" width="36" height="36" fill="#1c2333"/>
+  <rect x="486" y="244" width="36" height="36" fill="#1c2333"/>
+  <rect x="522" y="244" width="36" height="36" fill="#1c2333"/>
+  <rect x="558" y="244" width="36" height="36" fill="#1c2333"/>
+  <!-- Row 5 (y=280): cols 1-8 -->
+  <rect x="306" y="280" width="36" height="36" fill="#1c2333"/>
+  <rect x="342" y="280" width="36" height="36" fill="#1c2333"/>
+  <rect x="378" y="280" width="36" height="36" fill="#1c2333"/>
+  <rect x="414" y="280" width="36" height="36" fill="#1c2333"/>
+  <rect x="450" y="280" width="36" height="36" fill="#1c2333"/>
+  <rect x="486" y="280" width="36" height="36" fill="#1c2333"/>
+  <rect x="522" y="280" width="36" height="36" fill="#1c2333"/>
+  <rect x="558" y="280" width="36" height="36" fill="#1c2333"/>
+  <!-- Row 6 (y=316): cols 1-8 -->
+  <rect x="306" y="316" width="36" height="36" fill="#1c2333"/>
+  <rect x="342" y="316" width="36" height="36" fill="#1c2333"/>
+  <rect x="378" y="316" width="36" height="36" fill="#1c2333"/>
+  <rect x="414" y="316" width="36" height="36" fill="#1c2333"/>
+  <rect x="450" y="316" width="36" height="36" fill="#1c2333"/>
+  <rect x="486" y="316" width="36" height="36" fill="#1c2333"/>
+  <rect x="522" y="316" width="36" height="36" fill="#1c2333"/>
+  <!-- col 8 (goal) — same floor -->
+  <rect x="558" y="316" width="36" height="36" fill="#1c2333"/>
+
+  <!-- ── WALLS ── -->
+  <!-- Row 0 (y=100) -->
+  <rect x="270" y="100" width="360" height="36" fill="#0d1117"/>
+  <!-- Row 7 (y=352) -->
+  <rect x="270" y="352" width="360" height="36" fill="#0d1117"/>
+  <!-- Left col (x=270) rows 1-6 -->
+  <rect x="270" y="136" width="36" height="216" fill="#0d1117"/>
+  <!-- Right col (x=594) rows 1-6 -->
+  <rect x="594" y="136" width="36" height="216" fill="#0d1117"/>
+  <!-- Row 3 left walls (x=270 cols 0-3, y=208) -->
+  <rect x="270" y="208" width="144" height="36" fill="#0d1117"/>
+  <!-- Row 3 right walls (cols 5-9, x=450, y=208) -->
+  <rect x="450" y="208" width="180" height="36" fill="#0d1117"/>
+
+  <!-- Wall grid lines -->
+  <rect x="270" y="100" width="360" height="288" fill="none" stroke="#21262d" stroke-width="1"/>
+  <!-- Internal grid lines (floors only) -->
+  <line x1="306" y1="136" x2="306" y2="352" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+  <line x1="342" y1="136" x2="342" y2="352" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+  <line x1="378" y1="136" x2="378" y2="352" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+  <line x1="414" y1="136" x2="414" y2="352" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+  <line x1="450" y1="136" x2="450" y2="352" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+  <line x1="486" y1="136" x2="486" y2="352" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+  <line x1="522" y1="136" x2="522" y2="352" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+  <line x1="558" y1="136" x2="558" y2="352" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+  <line x1="270" y1="172" x2="630" y2="172" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+  <line x1="270" y1="244" x2="630" y2="244" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+  <line x1="270" y1="280" x2="630" y2="280" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+  <line x1="270" y1="316" x2="630" y2="316" stroke="#21262d" stroke-width="0.5" opacity="0.5"/>
+
+  <!-- "#" labels on walls (optional) -->
+  <text x="288" y="123" fill="#30363d" font-family="monospace" font-size="11" text-anchor="middle">#</text>
+
+  <!-- ── DOOR (locked) at grid(4,3) → pixel rect (414, 208) ── -->
+  <g class="door-locked">
+    <rect x="416" y="210" width="32" height="32" rx="3" fill="#4a1515" stroke="#fc8181" stroke-width="2"/>
+    <text x="432" y="231" fill="#fc8181" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">D</text>
+  </g>
+  <!-- DOOR (open) -->
+  <g class="door-open">
+    <rect x="416" y="210" width="32" height="32" rx="3" fill="#1a3a2a" stroke="#68d391" stroke-width="2"/>
+    <text x="432" y="231" fill="#68d391" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">d</text>
+  </g>
+
+  <!-- ── KEY at grid(6,1) → pixel center (504,154) ── -->
+  <g class="key-item">
+    <!-- Key glow -->
+    <circle cx="504" cy="154" r="12" fill="#78501a" opacity="0.4"/>
+    <!-- Key shape -->
+    <circle cx="504" cy="149" r="6" fill="none" stroke="#ecc94b" stroke-width="2"/>
+    <line x1="504" y1="155" x2="504" y2="163" stroke="#ecc94b" stroke-width="2"/>
+    <line x1="501" y1="160" x2="504" y2="160" stroke="#ecc94b" stroke-width="2"/>
+    <line x1="501" y1="163" x2="504" y2="163" stroke="#ecc94b" stroke-width="2"/>
+    <text x="504" y="143" fill="#ecc94b" font-family="monospace" font-size="9" text-anchor="middle" opacity="0.7">KEY</text>
+  </g>
+
+  <!-- ── GOAL at grid(8,6) → pixel center (576,334) ── -->
+  <!-- Pulsing ring -->
+  <circle cx="576" cy="334" class="goal-ring" r="14" fill="none" stroke="#f6e05e" stroke-width="2"/>
+  <!-- Goal solid -->
+  <circle cx="576" cy="334" r="12" fill="#78501a" opacity="0.6"/>
+  <text x="576" y="339" fill="#f6e05e" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle" filter="url(#glow)">G</text>
+
+  <!-- ── AGENT animated ── -->
+  <!-- Trail dots (visible after agent has passed) -->
+  <circle cx="324" cy="154" r="3" fill="#48bb78" opacity="0.1" class="trail"/>
+  <circle cx="360" cy="154" r="3" fill="#48bb78" opacity="0.1" class="trail"/>
+  <circle cx="396" cy="154" r="3" fill="#48bb78" opacity="0.1" class="trail"/>
+  <circle cx="432" cy="154" r="3" fill="#48bb78" opacity="0.1" class="trail"/>
+  <circle cx="468" cy="154" r="3" fill="#48bb78" opacity="0.1" class="trail"/>
+
+  <!-- Agent group: initially at grid(1,1) center = (306+18, 136+18) = (324, 154) -->
+  <g class="agent-group" transform="translate(324, 154)">
+    <!-- Outer glow ring -->
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#48bb78" stroke-width="1.5" opacity="0.4"/>
+    <!-- Agent body -->
+    <circle cx="0" cy="0" class="agent-circle" r="11" fill="#1a4731" stroke="#48bb78" stroke-width="2" filter="url(#glow)"/>
+    <!-- @ symbol -->
+    <text x="0" y="5" fill="#48bb78" font-family="monospace" font-size="13" font-weight="bold"
+          text-anchor="middle" filter="url(#glow)">@</text>
+  </g>
+
+  <!-- ══════════════════════════════════════
+       RIGHT PANEL — info + action log
+       ══════════════════════════════════════ -->
+
+  <!-- Panel background -->
+  <rect x="650" y="100" width="228" height="288" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+
+  <text x="764" y="125" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#58a6ff">AGENT CONSOLE</text>
+  <line x1="660" y1="132" x2="868" y2="132" stroke="#30363d"/>
+
+  <!-- Step label -->
+  <text x="664" y="150" font-family="monospace" font-size="11" fill="#8b949e">SCENARIO</text>
+  <text x="868" y="150" font-family="monospace" font-size="11" fill="#e6edf3" text-anchor="end">Key &amp; Door</text>
+
+  <text x="664" y="168" font-family="monospace" font-size="11" fill="#8b949e">MODEL</text>
+  <text x="868" y="168" font-family="monospace" font-size="11" fill="#a5d6a7" text-anchor="end">claude-sonnet-4-6</text>
+
+  <text x="664" y="186" font-family="monospace" font-size="11" fill="#8b949e">GOAL</text>
+  <text x="868" y="186" font-family="monospace" font-size="10" fill="#e6edf3" text-anchor="end">Find key → Open door</text>
+
+  <line x1="660" y1="196" x2="868" y2="196" stroke="#30363d"/>
+
+  <!-- Action log panel -->
+  <text x="664" y="212" font-family="monospace" font-size="11" fill="#8b949e">CURRENT ACTION</text>
+
+  <!-- Action lines (cycling) -->
+  <text x="664" y="232" font-family="monospace" font-size="11" fill="#48bb78" class="act0">▶ move east</text>
+  <text x="664" y="248" font-family="monospace" font-size="10" fill="#8b949e" class="act0">  reasoning: Key is at (6,1)</text>
+
+  <text x="664" y="232" font-family="monospace" font-size="11" fill="#ecc94b" class="act1">▶ pick_up</text>
+  <text x="664" y="248" font-family="monospace" font-size="10" fill="#8b949e" class="act1">  Golden Key acquired!</text>
+
+  <text x="664" y="232" font-family="monospace" font-size="11" fill="#fc8181" class="act2">▶ use_item key south</text>
+  <text x="664" y="248" font-family="monospace" font-size="10" fill="#8b949e" class="act2">  Door at (4,3) unlocked!</text>
+
+  <text x="664" y="232" font-family="monospace" font-size="11" fill="#58a6ff" class="act3">▶ move south</text>
+  <text x="664" y="248" font-family="monospace" font-size="10" fill="#8b949e" class="act3">  Navigating to goal...</text>
+
+  <text x="664" y="232" font-family="monospace" font-size="11" fill="#58a6ff" class="act4">▶ move east</text>
+  <text x="664" y="248" font-family="monospace" font-size="10" fill="#8b949e" class="act4">  Goal visible at (8,6)!</text>
+
+  <text x="664" y="232" font-family="monospace" font-size="11" fill="#f6e05e" class="act5">★ GOAL REACHED!</text>
+  <text x="664" y="248" font-family="monospace" font-size="10" fill="#68d391" class="act5">  Completed in 19 steps</text>
+
+  <line x1="660" y1="262" x2="868" y2="262" stroke="#30363d"/>
+
+  <!-- Action space legend -->
+  <text x="664" y="278" font-family="monospace" font-size="10" fill="#8b949e">ACTION SPACE</text>
+  <text x="664" y="293" font-family="monospace" font-size="10" fill="#58a6ff">move</text>
+  <text x="720" y="293" font-family="monospace" font-size="10" fill="#a5d6a7">pick_up</text>
+  <text x="664" y="308" font-family="monospace" font-size="10" fill="#f6ad55">use_item</text>
+  <text x="750" y="308" font-family="monospace" font-size="10" fill="#fc8181">examine*</text>
+  <text x="664" y="316" font-family="monospace" font-size="9" fill="#484f58">  * free action (0 steps)</text>
+
+  <line x1="660" y1="325" x2="868" y2="325" stroke="#30363d"/>
+  <text x="664" y="340" font-family="monospace" font-size="10" fill="#8b949e">OBSERVATION</text>
+  <text x="664" y="355" font-family="monospace" font-size="9" fill="#484f58">map · neighbours · inventory</text>
+  <text x="664" y="368" font-family="monospace" font-size="9" fill="#484f58">entities · event log · memory</text>
+  <text x="664" y="381" font-family="monospace" font-size="9" fill="#484f58">History: last 20 turn pairs</text>
+
+  <!-- ══════════════════════════════════════
+       BOTTOM BAR
+       ══════════════════════════════════════ -->
+  <rect x="0" y="410" width="900" height="90" fill="#0d1117" opacity="0.8"/>
+  <line x1="0" y1="410" x2="900" y2="410" stroke="#30363d"/>
+
+  <!-- Feature badges -->
+  <rect x="30"  y="428" width="140" height="26" rx="13" fill="#1f2937" stroke="#374151"/>
+  <text x="100" y="446" text-anchor="middle" font-family="monospace" font-size="11" fill="#48bb78">🤖 Claude Powered</text>
+
+  <rect x="185" y="428" width="140" height="26" rx="13" fill="#1f2937" stroke="#374151"/>
+  <text x="255" y="446" text-anchor="middle" font-family="monospace" font-size="11" fill="#58a6ff">🗺️ 2D Grid World</text>
+
+  <rect x="340" y="428" width="150" height="26" rx="13" fill="#1f2937" stroke="#374151"/>
+  <text x="415" y="446" text-anchor="middle" font-family="monospace" font-size="11" fill="#a855f7">🔧 Tool Use API</text>
+
+  <rect x="505" y="428" width="155" height="26" rx="13" fill="#1f2937" stroke="#374151"/>
+  <text x="582" y="446" text-anchor="middle" font-family="monospace" font-size="11" fill="#f6ad55">🎯 3 Scenarios</text>
+
+  <rect x="675" y="428" width="195" height="26" rx="13" fill="#1f2937" stroke="#374151"/>
+  <text x="772" y="446" text-anchor="middle" font-family="monospace" font-size="11" fill="#fc8181">⚡ examine is free (0 steps)</text>
+
+  <text x="450" y="485" text-anchor="middle" font-family="monospace" font-size="10" fill="#484f58">
+    Intern Challenge · Akash Singh Panwar · 2025
+  </text>
+</svg>
