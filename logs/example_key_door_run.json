@@ -1,0 +1,169 @@
+{
+  "scenario": "Key Door",
+  "goal": "Find the golden key, use it to unlock the door (marked D), and reach the goal tile (marked G).",
+  "outcome": "success",
+  "steps": 19,
+  "max_steps": 80,
+  "run_log": [
+    {
+      "step": 0,
+      "action": "examine",
+      "input": { "direction": "east", "reasoning": "Survey the east side before moving — I can see a key on the map." },
+      "result": { "success": true, "message": "To the east at (2,1): open floor.", "free_action": true },
+      "reasoning": "Orienting myself before moving.",
+      "position": { "x": 1, "y": 1 }
+    },
+    {
+      "step": 1,
+      "action": "move",
+      "input": { "direction": "east", "reasoning": "Moving east toward the key visible at (6,1)." },
+      "result": { "success": true, "message": "Moved east to (2,1)." },
+      "reasoning": "Key is east. Start moving.",
+      "position": { "x": 2, "y": 1 }
+    },
+    {
+      "step": 2,
+      "action": "move",
+      "input": { "direction": "east", "reasoning": "Continuing toward key." },
+      "result": { "success": true, "message": "Moved east to (3,1)." },
+      "reasoning": "Keep going east.",
+      "position": { "x": 3, "y": 1 }
+    },
+    {
+      "step": 3,
+      "action": "move",
+      "input": { "direction": "east", "reasoning": "Continuing toward key." },
+      "result": { "success": true, "message": "Moved east to (4,1)." },
+      "reasoning": "Three more steps to key.",
+      "position": { "x": 4, "y": 1 }
+    },
+    {
+      "step": 4,
+      "action": "move",
+      "input": { "direction": "east", "reasoning": "Almost at key." },
+      "result": { "success": true, "message": "Moved east to (5,1). There is a Golden Key here." },
+      "reasoning": "Two more steps.",
+      "position": { "x": 5, "y": 1 }
+    },
+    {
+      "step": 5,
+      "action": "move",
+      "input": { "direction": "east", "reasoning": "One more step to reach the key at (6,1)." },
+      "result": { "success": true, "message": "Moved east to (6,1). There is a Golden Key here." },
+      "reasoning": "Reached key position.",
+      "position": { "x": 6, "y": 1 }
+    },
+    {
+      "step": 6,
+      "action": "pick_up",
+      "input": { "reasoning": "I am standing on the Golden Key. I need it to unlock the door at (4,3)." },
+      "result": { "success": true, "message": "Picked up Golden Key. A heavy golden key. It must open the door ahead." },
+      "reasoning": "Pick up the key before navigating to the door.",
+      "position": { "x": 6, "y": 1 }
+    },
+    {
+      "step": 7,
+      "action": "move",
+      "input": { "direction": "west", "reasoning": "Need to move west to x=4 to align with the door column." },
+      "result": { "success": true, "message": "Moved west to (5,1)." },
+      "reasoning": "Door is at x=4. Moving west.",
+      "position": { "x": 5, "y": 1 }
+    },
+    {
+      "step": 8,
+      "action": "move",
+      "input": { "direction": "west", "reasoning": "Continuing west to x=4." },
+      "result": { "success": true, "message": "Moved west to (4,1)." },
+      "reasoning": "Now aligned with door column.",
+      "position": { "x": 4, "y": 1 }
+    },
+    {
+      "step": 9,
+      "action": "move",
+      "input": { "direction": "south", "reasoning": "Door is at (4,3). Moving south; I need to be at (4,2) to use the key south." },
+      "result": { "success": true, "message": "Moved south to (4,2)." },
+      "reasoning": "One step north of the door.",
+      "position": { "x": 4, "y": 2 }
+    },
+    {
+      "step": 9,
+      "action": "examine",
+      "input": { "direction": "south", "reasoning": "Confirming the locked door is directly south before using the key." },
+      "result": { "success": true, "message": "To the south at (4,3): locked door (needs key).", "free_action": true },
+      "reasoning": "Verify door position — free action.",
+      "position": { "x": 4, "y": 2 }
+    },
+    {
+      "step": 10,
+      "action": "use_item",
+      "input": { "item_type": "key", "target_direction": "south", "reasoning": "The locked door is directly south. I have the Golden Key. Unlocking it now." },
+      "result": { "success": true, "message": "Used Golden Key to unlock the door to the south! You can now pass through." },
+      "reasoning": "Unlock the door to proceed south.",
+      "position": { "x": 4, "y": 2 }
+    },
+    {
+      "step": 11,
+      "action": "move",
+      "input": { "direction": "south", "reasoning": "Door is now open. Walking through." },
+      "result": { "success": true, "message": "Moved south to (4,3)." },
+      "reasoning": "Through the door.",
+      "position": { "x": 4, "y": 3 }
+    },
+    {
+      "step": 12,
+      "action": "move",
+      "input": { "direction": "south", "reasoning": "Heading south toward goal at (8,6)." },
+      "result": { "success": true, "message": "Moved south to (4,4)." },
+      "reasoning": "Goal is south-east from here.",
+      "position": { "x": 4, "y": 4 }
+    },
+    {
+      "step": 13,
+      "action": "move",
+      "input": { "direction": "east", "reasoning": "Goal is at x=8. Moving east." },
+      "result": { "success": true, "message": "Moved east to (5,4)." },
+      "reasoning": "Navigate east toward goal column.",
+      "position": { "x": 5, "y": 4 }
+    },
+    {
+      "step": 14,
+      "action": "move",
+      "input": { "direction": "east", "reasoning": "Continuing east." },
+      "result": { "success": true, "message": "Moved east to (6,4)." },
+      "reasoning": "Continuing.",
+      "position": { "x": 6, "y": 4 }
+    },
+    {
+      "step": 15,
+      "action": "move",
+      "input": { "direction": "east", "reasoning": "Continuing east." },
+      "result": { "success": true, "message": "Moved east to (7,4)." },
+      "reasoning": "Continuing.",
+      "position": { "x": 7, "y": 4 }
+    },
+    {
+      "step": 16,
+      "action": "move",
+      "input": { "direction": "east", "reasoning": "Reached goal column x=8." },
+      "result": { "success": true, "message": "Moved east to (8,4)." },
+      "reasoning": "Now at x=8, goal is at y=6.",
+      "position": { "x": 8, "y": 4 }
+    },
+    {
+      "step": 17,
+      "action": "move",
+      "input": { "direction": "south", "reasoning": "Moving south toward goal at (8,6)." },
+      "result": { "success": true, "message": "Moved south to (8,5)." },
+      "reasoning": "One more step south.",
+      "position": { "x": 8, "y": 5 }
+    },
+    {
+      "step": 18,
+      "action": "move",
+      "input": { "direction": "south", "reasoning": "Final step to the goal at (8,6)!" },
+      "result": { "success": true, "message": "Moved south to (8,6). GOAL REACHED!" },
+      "reasoning": "Reached the goal.",
+      "position": { "x": 8, "y": 6 }
+    }
+  ]
+}
